@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-CL">
 <head>
-  <!-- PÁGINA DE PRUEBA: barra estilo SolarSecurity sin botón de consulta. No indexar. -->
+  <!-- PÁGINA DE PRUEBA: copia de la portada. No indexar. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="content-language" content="es-CL">
@@ -993,7 +993,7 @@
     }
 
     /* ═════ NAV estilo SolarSecurity ═════ */
-    .snav { position: fixed; top: var(--tb); left: 0; right: 0; z-index: 1000; height: 4.5rem; display: flex; align-items: center; color: #fff; transition: color .4s ease; }
+    .snav { position: fixed; top: var(--tb); left: 0; right: 0; z-index: 1000; height: 4.5rem; display: flex; align-items: center; padding: 0; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; transition: color .4s ease; }
     .snav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); opacity: 0; transition: opacity .4s ease; }
     .snav.is-solid { color: var(--ink); }
     .snav.is-solid::before { opacity: 1; }
@@ -1006,7 +1006,7 @@
     .snav.is-solid:not(.is-dark) .snav__brand span, .snav.is-open .snav__brand span { color: var(--celeste); text-shadow: none; }
     .snav .snav__menu { position: static; display: flex; align-items: center; gap: 2rem; padding: 0; background: none; backdrop-filter: none; border: 0; z-index: auto; }
     .snav__list { display: flex; align-items: center; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
-    .snav__link { position: relative; font-family: 'Manrope', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: inherit; text-decoration: none; opacity: .82; transition: opacity .2s; }
+    .snav__link { position: relative; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: .02em; color: inherit; text-decoration: none; opacity: .82; transition: opacity .2s; }
     .snav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.19,1,.22,1); }
     .snav__link:hover, .snav__link.is-active { opacity: 1; }
     .snav__link:hover::after, .snav__link.is-active::after { transform: scaleX(1); }
@@ -1014,6 +1014,7 @@
     .snav .lang-switch { border-color: currentColor; border-color: rgba(127,127,127,.35); }
     .snav .lang-btn { color: inherit; opacity: .75; }
     .snav .lang-btn.active { opacity: 1; color: #fff; }
+    .snav__m { display: none; }
     .snav__burger { display: none; width: 2.75rem; height: 2.75rem; position: relative; background: none; border: 0; color: inherit; cursor: pointer; }
     .snav__burger span { position: absolute; left: .7rem; right: .7rem; height: 1.5px; background: currentColor; transition: transform .6s cubic-bezier(.19,1,.22,1); }
     .snav__burger span:first-child { transform: translateY(-.2rem); }
@@ -1024,13 +1025,16 @@
       .snav { height: 3.75rem; }
       .snav__inner { padding: 0 1.25rem; }
       .snav__burger { display: block; }
+      .snav__d { display: none; }
+      span.snav__m { display: inline; }
+      li.snav__m { display: block; }
       .snav.is-open { color: var(--ink); }
       .snav.is-open::before { opacity: 1; background: #fff; }
       .snav .snav__menu { position: fixed; z-index: 999; inset: calc(var(--tb) + 3.75rem) 0 auto; height: calc(100svh - 3.75rem - var(--tb)); flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2rem; padding: 1.5rem 1.25rem 2rem; overflow-y: auto; background: #fff; color: var(--ink); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .7s cubic-bezier(.19,1,.22,1), visibility 0s .7s; }
       .snav.is-open .snav__menu { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
       .snav__list { flex-direction: column; align-items: stretch; gap: 0; }
       .snav__list > li { border-bottom: 1px solid var(--border); }
-      .snav__link { display: block; padding: 1.1rem 0; font-size: 15px; opacity: 1; }
+      .snav__link { display: block; padding: 1.1rem 0; font-size: 16px; opacity: 1; }
       .snav__link::after { display: none; }
       .snav__actions { flex-direction: column; align-items: stretch; }
       .snav .lang-switch { align-self: flex-start; }
@@ -1052,17 +1056,18 @@
   </div>
 
   <!-- NAV (estilo SolarSecurity) -->
-  <header class="snav" id="siteNav">
+  <nav class="snav" id="siteNav" aria-label="Principal">
     <div class="snav__inner">
       <a href="https://www.santanaycia.cl/" class="snav__brand" aria-label="Santana &amp; Cía Abogados, ir al inicio">
         Santana &amp; Cía<span>Abogados</span>
       </a>
-      <nav class="snav__menu" id="nav-menu" aria-label="Principal">
+      <div class="snav__menu" id="nav-menu">
         <ul class="snav__list">
           <li><a class="snav__link" href="#areas" data-en="Services">Servicios</a></li>
           <li><a class="snav__link" href="#nosotros" data-en="About Us">Nosotros</a></li>
           <li><a class="snav__link" href="https://www.santanaycia.cl/honorarios" data-en="Fees">Honorarios</a></li>
-          <li><a class="snav__link" href="#faq" data-en="FAQ">Preguntas</a></li>
+          <li><a class="snav__link" href="#faq"><span class="snav__d" data-en="FAQ">Preguntas</span><span class="snav__m" data-en="Frequently Asked Questions">Preguntas frecuentes</span></a></li>
+          <li class="snav__m"><a class="snav__link" href="#hero-form" data-en="Send an Inquiry">Escribir consulta</a></li>
         </ul>
         <div class="snav__actions">
           <div class="lang-switch" role="group" aria-label="Seleccionar idioma">
@@ -1070,10 +1075,10 @@
             <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
           </div>
         </div>
-      </nav>
+      </div>
       <button class="snav__burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
     </div>
-  </header>
+  </nav>
 
   <!-- HERO -->
   <section class="hero" id="hero">
