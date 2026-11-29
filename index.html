@@ -990,6 +990,55 @@
       .area-card.tool { grid-template-columns: 1fr; } .tool-ilus { width: 70px; height: 54px; }
       .abroad-ico.abroad-ilus { width: 46px; height: 46px; } .abroad-ilus svg { width: 32px; height: 32px; }
     }
+
+    /* ═════ NAV estilo SolarSecurity ═════ */
+    .snav { position: fixed; top: var(--tb); left: 0; right: 0; z-index: 1000; height: 4.5rem; display: flex; align-items: center; padding: 0; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; transition: color .4s ease; }
+    .snav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); opacity: 0; transition: opacity .4s ease; }
+    .snav.is-solid { color: var(--ink); }
+    .snav.is-solid::before { opacity: 1; }
+    .snav.is-dark { color: #fff; }
+    .snav.is-dark::before { opacity: 1; background: rgba(14,39,64,.94); border-color: rgba(255,255,255,.12); }
+    .snav__inner { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .snav__brand { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 21px; letter-spacing: .06em; line-height: 1.2; color: #fff; text-decoration: none; text-shadow: 0 1px 3px rgba(4,12,24,.6), 0 0 18px rgba(4,12,24,.3); transition: color .4s, text-shadow .4s; }
+    .snav__brand span { display: block; font-family: 'Jost', sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--celeste-soft); text-shadow: 0 1px 2px rgba(4,12,24,.5); margin-top: 2px; }
+    .snav.is-solid:not(.is-dark) .snav__brand, .snav.is-open .snav__brand { color: var(--ink); text-shadow: 0 1px 0 rgba(16,31,51,.08); }
+    .snav.is-solid:not(.is-dark) .snav__brand span, .snav.is-open .snav__brand span { color: var(--celeste); text-shadow: none; }
+    .snav .snav__menu { position: static; display: flex; align-items: center; gap: 2rem; padding: 0; background: none; backdrop-filter: none; border: 0; z-index: auto; }
+    .snav__list { display: flex; align-items: center; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+    .snav__link { position: relative; font-family: 'Manrope', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: inherit; text-decoration: none; opacity: .82; transition: opacity .2s; }
+    .snav__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.19,1,.22,1); }
+    .snav__link:hover, .snav__link.is-active { opacity: 1; }
+    .snav__link:hover::after, .snav__link.is-active::after { transform: scaleX(1); }
+    .snav__actions { display: flex; align-items: center; gap: 1rem; }
+    .snav .lang-switch { border-color: currentColor; border-color: rgba(127,127,127,.35); }
+    .snav .lang-btn { color: inherit; opacity: .75; }
+    .snav .lang-btn.active { opacity: 1; color: #fff; }
+    .snav__m { display: none; }
+    .snav__burger { display: none; width: 2.75rem; height: 2.75rem; position: relative; background: none; border: 0; color: inherit; cursor: pointer; }
+    .snav__burger span { position: absolute; left: .7rem; right: .7rem; height: 1.5px; background: currentColor; transition: transform .6s cubic-bezier(.19,1,.22,1); }
+    .snav__burger span:first-child { transform: translateY(-.2rem); }
+    .snav__burger span:last-child { transform: translateY(.2rem); }
+    .snav.is-open .snav__burger span:first-child { transform: rotate(45deg); }
+    .snav.is-open .snav__burger span:last-child { transform: rotate(-45deg); }
+    @media (max-width: 991px) {
+      .snav { height: 3.75rem; }
+      .snav__inner { padding: 0 1.25rem; }
+      .snav__burger { display: block; }
+      .snav__d { display: none; }
+      span.snav__m { display: inline; }
+      li.snav__m { display: block; }
+      .snav.is-open { color: var(--ink); }
+      .snav.is-open::before { opacity: 1; background: #fff; }
+      .snav .snav__menu { position: fixed; z-index: 999; inset: calc(var(--tb) + 3.75rem) 0 auto; height: calc(100svh - 3.75rem - var(--tb)); flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2rem; padding: 1.5rem 1.25rem 2rem; overflow-y: auto; background: #fff; color: var(--ink); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .7s cubic-bezier(.19,1,.22,1), visibility 0s .7s; }
+      .snav.is-open .snav__menu { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
+      .snav__list { flex-direction: column; align-items: stretch; gap: 0; }
+      .snav__list > li { border-bottom: 1px solid var(--border); }
+      .snav__link { display: block; padding: 1.1rem 0; font-size: 15px; opacity: 1; }
+      .snav__link::after { display: none; }
+      .snav__actions { flex-direction: column; align-items: stretch; }
+      .snav .lang-switch { align-self: flex-start; }
+      html.menu-open { overflow: hidden; }
+    }
 </style>
 </head>
 <body>
@@ -1005,36 +1054,29 @@
     </div>
   </div>
 
-  <!-- NAV -->
-  <nav id="siteNav">
-    <a href="https://www.santanaycia.cl/" class="nav-logo">
-      Santana &amp; Cía
-      <span>Abogados</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#areas" data-en="Services">Servicios</a></li>
-      <li><a href="#nosotros" data-en="About Us">Nosotros</a></li>
-      <li><a href="https://www.santanaycia.cl/honorarios" data-en="Fees">Honorarios</a></li>
-      <li><a href="#faq" data-en="FAQ">Preguntas</a></li>
-    </ul>
-    <div class="nav-right">
-      <div class="lang-switch" role="group" aria-label="Seleccionar idioma">
-        <button type="button" class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  <!-- NAV (estilo SolarSecurity) -->
+  <nav class="snav" id="siteNav" aria-label="Principal">
+    <div class="snav__inner">
+      <a href="https://www.santanaycia.cl/" class="snav__brand" aria-label="Santana &amp; Cía Abogados, ir al inicio">
+        Santana &amp; Cía<span>Abogados</span>
+      </a>
+      <div class="snav__menu" id="nav-menu">
+        <ul class="snav__list">
+          <li><a class="snav__link" href="#areas" data-en="Services">Servicios</a></li>
+          <li><a class="snav__link" href="#nosotros" data-en="About Us">Nosotros</a></li>
+          <li><a class="snav__link" href="https://www.santanaycia.cl/honorarios" data-en="Fees">Honorarios</a></li>
+          <li><a class="snav__link" href="#faq"><span class="snav__d" data-en="FAQ">Preguntas</span><span class="snav__m" data-en="Frequently Asked Questions">Preguntas frecuentes</span></a></li>
+          <li class="snav__m"><a class="snav__link" href="#hero-form" data-en="Send an Inquiry">Escribir consulta</a></li>
+        </ul>
+        <div class="snav__actions">
+          <div class="lang-switch" role="group" aria-label="Seleccionar idioma">
+            <button type="button" class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+        </div>
       </div>
-      <button class="hamburger" id="hamBtn" onclick="toggleNav()" aria-label="Menú" aria-expanded="false">
-        <svg class="icon-bars" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
+      <button class="snav__burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
     </div>
-  </nav>
-
-  <nav class="mobile-nav" id="mobileNav">
-    <a href="#areas" onclick="closeNav()" data-en="Services">Servicios</a>
-    <a href="#nosotros" onclick="closeNav()" data-en="About Us">Nosotros</a>
-    <a href="https://www.santanaycia.cl/honorarios" onclick="closeNav()" data-en="Fees">Honorarios</a>
-    <a href="#faq" onclick="closeNav()" data-en="Frequently Asked Questions">Preguntas frecuentes</a>
-    <a href="#hero-form" onclick="closeNav()" data-en="Send an Inquiry">Escribir consulta</a>
   </nav>
 
   <!-- HERO -->
@@ -1481,21 +1523,33 @@
     })();
 
     /* ── Mobile nav ── */
-    function toggleNav(){
-      const menu = document.getElementById('mobileNav');
-      const btn  = document.getElementById('hamBtn');
-      const open = menu.classList.toggle('active');
-      btn.classList.toggle('active', open);
-      btn.setAttribute('aria-expanded', open);
-      menu.style.top = document.getElementById('siteNav').getBoundingClientRect().bottom + 'px';
-    }
-    function closeNav(){
-      document.getElementById('mobileNav').classList.remove('active');
-      const btn = document.getElementById('hamBtn');
-      btn.classList.remove('active');
-      btn.setAttribute('aria-expanded', 'false');
-    }
-
+    function closeNav(){ var n=document.getElementById('siteNav'); if(n){ n.classList.remove('is-open'); document.documentElement.classList.remove('menu-open'); } }
+    (function () {
+      var root = document.documentElement, nav = document.getElementById('siteNav'), burger = nav.querySelector('.snav__burger'), menu = document.getElementById('nav-menu');
+      function setMenu(open) { nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); root.classList.toggle('menu-open', open); }
+      burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+      window.matchMedia('(max-width: 991px)').addEventListener('change', function (e) { if (!e.matches) setMenu(false); });
+      var hero = document.getElementById('hero'), darks = Array.prototype.slice.call(document.querySelectorAll('footer')), ticking = false;
+      function update() {
+        ticking = false;
+        var y = nav.getBoundingClientRect().top + nav.offsetHeight / 2;
+        var overHero = hero && hero.getBoundingClientRect().bottom > y;
+        var overDark = darks.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+        nav.classList.toggle('is-solid', !overHero);
+        nav.classList.toggle('is-dark', !overHero && overDark);
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      if ('IntersectionObserver' in window) {
+        var map = {};
+        nav.querySelectorAll('.snav__link[href^="#"]').forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var io = new IntersectionObserver(function (es) { es.forEach(function (en) { map[en.target.id].classList.toggle('is-active', en.isIntersecting); }); }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      }
+    })();
 
     /* ── HERO: rotación de diapositivas ── */
     (function(){
