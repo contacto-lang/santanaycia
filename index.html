@@ -991,6 +991,10 @@
       .abroad-ico.abroad-ilus { width: 46px; height: 46px; } .abroad-ilus svg { width: 32px; height: 32px; }
     }
 
+    /* ═════ Simetría: hero y franja superior con el mismo ancho que la barra (1200px) ═════
+       Título alineado con el logo y formulario con el borde derecho de la barra. */
+    .hero-inner { max-width: calc(1280px - 5rem); }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; }
     /* ═════ NAV estilo SolarSecurity ═════ */
     .snav { position: fixed; top: var(--tb); left: 0; right: 0; z-index: 1000; height: 4.5rem; display: flex; align-items: center; padding: 0; background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; transition: color .4s ease; }
     .snav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); opacity: 0; transition: opacity .4s ease; }
