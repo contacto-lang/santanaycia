@@ -1507,7 +1507,8 @@
       var pauseBtn = root.querySelector('.hs-pause');
       var MS = 7000, cur = 0, timer = null;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var userPaused = reduce, hoverPaused = false;
+      var userPaused = reduce, hoverPaused = false, focusPaused = false;
+      function isPaused(){ return userPaused || hoverPaused || focusPaused; }
       root.style.setProperty('--hs-ms', MS + 'ms');
 
       function show(n){
@@ -1530,12 +1531,12 @@
       }
       function schedule(){
         clearTimeout(timer);
-        if (userPaused || hoverPaused || document.hidden) return;
+        if (isPaused() || document.hidden) return;
         timer = setTimeout(function(){ show(cur + 1); }, MS);
       }
       function setPaused(){
-        root.classList.toggle('is-paused', userPaused || hoverPaused);
-        if (userPaused || hoverPaused) { clearTimeout(timer); } else { show(cur); }
+        root.classList.toggle('is-paused', isPaused());
+        if (isPaused()) { clearTimeout(timer); } else { show(cur); }
       }
       dots.forEach(function(d){ d.addEventListener('click', function(){ show(+d.dataset.go); }); });
       pauseBtn.addEventListener('click', function(){
@@ -1545,11 +1546,24 @@
         setPaused();
       });
       if (reduce) { pauseBtn.setAttribute('aria-pressed', 'true'); pauseBtn.setAttribute('aria-label', 'Reanudar presentación'); root.classList.add('is-paused'); }
-      root.addEventListener('mouseenter', function(){ hoverPaused = true; setPaused(); });
-      root.addEventListener('mouseleave', function(){ hoverPaused = false; setPaused(); });
-      root.addEventListener('focusin', function(){ hoverPaused = true; setPaused(); });
-      root.addEventListener('focusout', function(e){ if (!root.contains(e.relatedTarget)) { hoverPaused = false; setPaused(); } });
-      document.addEventListener('visibilitychange', schedule);
+      /* Pausa solo con el mouse encima (no con toques en celular) */
+      root.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') { hoverPaused = true; setPaused(); } });
+      root.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') { hoverPaused = false; setPaused(); } });
+      /* Pausa con el teclado (Tab), no al hacer clic o tocar */
+      root.addEventListener('focusin', function(e){ if (e.target.matches(':focus-visible')) { focusPaused = true; setPaused(); } });
+      root.addEventListener('focusout', function(e){ if (!root.contains(e.relatedTarget)) { focusPaused = false; setPaused(); } });
+      /* Al volver a la pestaña: recalcula la pausa y reinicia la diapositiva actual */
+      function resume(){
+        if (document.hidden) { clearTimeout(timer); return; }
+        hoverPaused = root.matches(':hover') && window.matchMedia('(hover: hover)').matches;
+        var a = document.activeElement;
+        focusPaused = !!(a && root.contains(a) && a.matches(':focus-visible'));
+        root.classList.toggle('is-paused', isPaused());
+        show(cur);
+      }
+      document.addEventListener('visibilitychange', resume);
+      window.addEventListener('pageshow', function(e){ if (e.persisted) resume(); });
+      window.addEventListener('focus', resume);
       /* Precarga las fotos cuando la página ya cargó */
       window.addEventListener('load', function(){ bgs.forEach(function(el){ if (el.tagName === 'IMG') el.loading = 'eager'; }); });
       schedule();
