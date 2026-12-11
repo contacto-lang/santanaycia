@@ -72,7 +72,7 @@
   <link rel="preload" as="image" href="/hero-tribunales.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     /* ─────────────────────────────────────────
@@ -961,6 +961,33 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-bg, .hero-eyebrow, .hero-title, .hero-sub, .hero-trust, .form-card { animation: none !important; }
     }
+
+    /* ═══ Tipografía de la página de inicio: Jost liviana + Cormorant Garamond fina ═══ */
+    :root { --sans: 'Jost', system-ui, -apple-system, sans-serif; }
+    body { font-weight: 300; letter-spacing: 0.01em; }
+    b, strong { font-weight: 500; }
+    /* Menú y barra superior como en el inicio */
+    .topbar, .nav-links a, .mobile-nav a { font-family: 'Manrope', system-ui, sans-serif; }
+    .nav-links a { font-weight: 500; font-size: 14px; }
+    .nav-logo { font-weight: 400; letter-spacing: 0.06em; }
+    .nav-logo span { font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 0.32em; }
+    /* Títulos finos */
+    .hero-title, .section-title, .cta-box h2 { font-weight: 300; letter-spacing: -0.01em; }
+    .hero-title em, .section-title em { font-weight: 300; }
+    .paisaje-quote p { font-weight: 300; }
+    .area-title, .ciudad-title, .step h3, .tool-title, .form-head h2, #form-success h3 { font-weight: 600; }
+    /* Etiquetas de sección: pequeñas y espaciadas */
+    .section-tag { font-size: 9.5px; font-weight: 400; letter-spacing: 0.4em; }
+    .hero-eyebrow, .area-eyebrow, .paisaje-quote span, .ft-col h4 { font-weight: 400; }
+    /* Textos de apoyo livianos */
+    .hero-sub, .section-lead, .area-desc, .ciudad-desc, .step p, .value-item p, .faq-item p, .cta-box p, .tool-desc, .area-items li { font-weight: 300; }
+    .faq-item summary { font-weight: 400; }
+    .value-item strong { font-weight: 500; }
+    /* Botones y enlaces: peso medio, sin negrita */
+    .form-submit, .btn-white, .btn-ghost, .tool-cta, .area-link, .ciudad-link, .faq-aside-card a, .hero-m-cta a, .step-tag, .tool-badge { font-weight: 500; }
+    .hero-kicker-m, .hero-m-trust li, .hero-wa a, .upload-text strong { font-weight: 500; }
+    .f-input { font-weight: 400; }
+    @media (min-width: 769px) { .hero-title { font-weight: 300; } .hero-sub { font-weight: 300; } }
   </style>
 </head>
 <body>
