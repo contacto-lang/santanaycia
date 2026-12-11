@@ -942,6 +942,25 @@
       .form-head { padding: 1.2rem 1.1rem 0; }
       .form-body { padding: 0.9rem 1.1rem 1.2rem; }
     }
+
+    /* ═══ Portada a pantalla completa con zoom suave (igual que el inicio) ═══ */
+    @media (min-width: 769px) {
+      /* Ocupa el alto visible bajo la barra superior y el menú; contenido centrado, un poco hacia arriba */
+      .hero { min-height: calc(100vh - 39px - var(--nav-h)); min-height: calc(100svh - 39px - var(--nav-h)); display: flex; align-items: center; padding: 1.5rem 0 6rem; }
+      .hero > .wrap { width: 100%; }
+      .hero-bg { animation: heroZoom 9s ease-out both; will-change: transform; }
+      .hero-eyebrow, .hero-title, .hero-sub, .hero-trust, .form-card { animation: heroUp .8s cubic-bezier(.2,.7,.2,1) both; }
+      .hero-eyebrow { animation-delay: .05s; }
+      .hero-title { animation-delay: .15s; }
+      .hero-sub { animation-delay: .3s; }
+      .hero-trust { animation-delay: .4s; }
+      .form-card { animation-delay: .55s; }
+    }
+    @keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+    @keyframes heroUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg, .hero-eyebrow, .hero-title, .hero-sub, .hero-trust, .form-card { animation: none !important; }
+    }
   </style>
 </head>
 <body>
