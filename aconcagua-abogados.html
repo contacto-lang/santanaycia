@@ -69,7 +69,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Hay abogados en San Felipe?","acceptedAnswer":{"@type":"Answer","text":"Sí. Santana & Cía atiende clientes de San Felipe y sus comunas vecinas —Santa María, Panquehue, Llaillay y Catemu— de forma remota: formulario, videollamada, correo o WhatsApp. Más información en santanaycia.cl/abogados-san-felipe."}},{"@type":"Question","name":"¿Hay abogados en Los Andes?","acceptedAnswer":{"@type":"Answer","text":"Sí. Santana & Cía atiende clientes de Los Andes y su provincia —San Esteban, Calle Larga y Rinconada— de forma remota: formulario, videollamada, correo o WhatsApp. Más información en santanaycia.cl/abogados-los-andes."}},{"@type":"Question","name":"¿En qué áreas legales se especializan en el Valle de Aconcagua?","acceptedAnswer":{"@type":"Answer","text":"Cuatro áreas: (1) Derecho de Familia: pensión de alimentos, divorcio, tuición y violencia intrafamiliar. (2) Herencias y Sucesiones: posesión efectiva, partición de bienes y testamentos. (3) Arriendo bajo la Ley 21.461 Devuélveme mi Casa: juicio monitorio, cobro de rentas y restitución del inmueble, frecuente entre propietarios de San Felipe y Los Andes con arrendatarios morosos. (4) Derecho Civil: contratos, indemnizaciones, cobro de deudas y Juzgado de Policía Local."}},{"@type":"Question","name":"¿Cuánto cuesta la primera consulta en San Felipe o Los Andes?","acceptedAnswer":{"@type":"Answer","text":"La primera evaluación del caso es sin costo, sin importar si la persona vive en San Felipe, Los Andes o cualquier comuna del Valle de Aconcagua. Respondemos en un máximo de 24 horas hábiles al correo contacto@santanaycia.cl."}},{"@type":"Question","name":"Tengo un arrendatario moroso en San Felipe, ¿qué puedo hacer?","acceptedAnswer":{"@type":"Answer","text":"La Ley 21.461 (Devuélveme mi Casa) permite, mediante un Procedimiento Monitorio, cobrar las rentas atrasadas y obtener la restitución del inmueble en un solo juicio. Santana & Cía tramita estos casos para propietarios del Valle de Aconcagua. Más información en santanaycia.cl/devuelveme-mi-casa."}},{"@type":"Question","name":"¿Cómo contactar a un abogado en el Valle de Aconcagua?","acceptedAnswer":{"@type":"Answer","text":"A través del formulario en esta página, por correo a contacto@santanaycia.cl o por WhatsApp al +56 9 6905 1586. Atendemos San Felipe, Los Andes y comunas vecinas de forma remota, respondiendo en un máximo de 24 horas hábiles. No contamos con atención telefónica de voz."}}]}</script>
 
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1700663852617-6ad9ff430710?auto=format&fit=crop&w=1920&q=75" fetchpriority="high">
+  <link rel="preload" as="image" href="/hero-tribunales.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -648,7 +648,7 @@
         position: relative; margin: 0 -1.15rem; padding: 4.2rem 1.15rem 4.6rem; color: #fff;
         background:
           linear-gradient(180deg, rgba(14,39,64,0.94) 0%, rgba(14,39,64,0.82) 45%, rgba(14,39,64,0.45) 80%, rgba(14,39,64,0.35) 100%),
-          url('https://images.unsplash.com/photo-1700663852617-6ad9ff430710?auto=format&fit=crop&w=1200&q=70') 62% 40% / cover no-repeat, #0e2740;
+          url('/hero-tribunales.webp') 30% 25% / cover no-repeat, #0e2740;
       }
       .hero-eyebrow, .hero-sub, .hero-checks, .hero-stats, .hero-wa { display: none; }
       .hero-kicker-m { display: inline-flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #8cc6ef; margin-bottom: 0.9rem; }
@@ -891,6 +891,57 @@
       .pie-1 { stroke-dasharray: 49 100; } .pie-2, .pie-3 { stroke-dasharray: 24 100; }
       .heir { opacity: 1; transform: none; }
     }
+
+    /* ═══ Portada y formulario minimalistas (mismo estilo que la página de inicio) ═══ */
+    .hero-trust { display: none; }
+    @media (min-width: 769px) {
+      .hero { background: #0e2740; padding: 5.5rem 0 6rem; }
+      .hero-bg { object-position: center 25%; }
+      .hero::before { background: linear-gradient(135deg, rgba(8,20,36,0.80) 0%, rgba(13,35,64,0.52) 55%, rgba(13,35,64,0.68) 100%); }
+      .hero-inner { align-items: center; }
+      .hero-copy { padding-top: 0; }
+      .hero-eyebrow {
+        background: none; border: 0; box-shadow: none; padding: 0; border-radius: 0;
+        font-size: 10.5px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase;
+        color: rgba(169,210,242,0.85); gap: 12px; margin-bottom: 1.4rem;
+      }
+      .hero-eyebrow b { display: none; }
+      .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: rgba(169,210,242,0.5); }
+      .hero-title { color: #fff; font-weight: 500; }
+      .hero-title em { color: #a9d2f2; }
+      .hero-sub { color: rgba(255,255,255,0.78); font-size: 15px; font-weight: 400; margin-bottom: 1.6rem; }
+      .hero-trust { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+      .hero-trust span { display: flex; align-items: center; gap: 7px; font-size: 12px; color: rgba(255,255,255,0.75); }
+      .hero-trust span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #a9d2f2; flex-shrink: 0; }
+      .form-card { width: 100%; max-width: 470px; justify-self: end; border: 0; border-radius: 8px; box-shadow: 0 24px 70px rgba(0,0,0,0.30); }
+    }
+    .form-card::before { display: none; }
+    .form-head { padding: 1.4rem 1.6rem 0; }
+    .form-head h2 { font-size: 22px; }
+    .form-head p { font-size: 11.5px; margin-top: 3px; }
+    .form-body { padding: 0.9rem 1.6rem 1.4rem; }
+    .f-row { gap: 0.55rem; margin-bottom: 0.55rem; }
+    .f-input { padding: 0.6rem 0.85rem; font-size: 13.5px; border-radius: 4px; }
+    .form-body > .f-input { margin-bottom: 0.55rem; }
+    textarea.f-input { min-height: 64px; display: block; }
+    .upload-area { padding: 0.45rem 0.7rem; border-radius: 4px; gap: 10px; }
+    .upload-ico { width: 26px; height: 26px; border-radius: 5px; }
+    .upload-ico svg { width: 14px; height: 14px; }
+    .upload-text { font-size: 11px; }
+    .file-list:empty { display: none; }
+    .consent-row { margin: 0.6rem 0 0.75rem; gap: 8px; }
+    .consent-row input { width: 14px; height: 14px; }
+    .consent-row label { font-size: 10.5px; line-height: 1.6; }
+    #error-msg { font-size: 11px; padding: 0.45rem 0.7rem; margin-bottom: 0.6rem; }
+    .form-submit { padding: 0.8rem; border-radius: 4px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .form-submit svg { width: 14px; height: 14px; }
+    .form-submit:hover { transform: none; box-shadow: none; }
+    @media (max-width: 768px) {
+      .f-row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; }
+      .f-row > .f-input, .form-body > .f-input { margin-bottom: 0.55rem; font-size: 16px; padding: 0.75rem 0.85rem; }
+      .form-head { padding: 1.2rem 1.1rem 0; }
+      .form-body { padding: 0.9rem 1.1rem 1.2rem; }
+    }
   </style>
 </head>
 <body>
@@ -951,7 +1002,7 @@
        HERO + FORMULARIO
   ══════════════════════════════════ -->
   <section class="hero" id="inicio">
-    <img class="hero-bg" src="https://images.unsplash.com/photo-1700663852617-6ad9ff430710?auto=format&fit=crop&w=1920&q=75" alt="Cordillera de Los Andes, provincia de Los Andes — Abogados Valle de Aconcagua" width="1920" height="1080" loading="eager" fetchpriority="high">
+    <img class="hero-bg" src="/hero-tribunales.webp" alt="Palacio de los Tribunales de Justicia con la bandera de Chile" width="1248" height="800" loading="eager" fetchpriority="high">
     <div class="wrap hero-inner">
 
       <div class="hero-copy">
@@ -972,23 +1023,11 @@
         </div>
         <p class="hero-sub">Familia, civil, herencias y arriendo. Atendemos San Felipe, Los Andes y todo el Valle de forma remota, con rigor técnico y trato directo con el abogado a cargo.</p>
 
-        <ul class="hero-checks">
-          <li><span class="check-ico"><svg><use href="#i-check"/></svg></span>Primera evaluación sin costo</li>
-          <li><span class="check-ico"><svg><use href="#i-check"/></svg></span>Respuesta en 24 h hábiles</li>
-          <li><span class="check-ico"><svg><use href="#i-check"/></svg></span>Atención 100% remota</li>
-          <li><span class="check-ico"><svg><use href="#i-check"/></svg></span>Reserva profesional estricta</li>
-        </ul>
-
-        <div class="hero-stats">
-          <div class="hero-stat"><strong>24 h</strong><span>Plazo máximo de respuesta</span></div>
-          <div class="hero-stat"><strong>10</strong><span>Comunas del Valle atendidas</span></div>
-          <div class="hero-stat"><strong>4</strong><span>Áreas de práctica</span></div>
+        <div class="hero-trust">
+          <span>Primera evaluación sin costo</span>
+          <span>Respuesta en 24 h hábiles</span>
+          <span>Pago con tarjeta en cuotas</span>
         </div>
-
-        <p class="hero-wa">
-          <svg><use href="#i-wa"/></svg>
-          ¿Prefiere WhatsApp? <a href="https://wa.me/56969051586" target="_blank" rel="noopener">+56 9 6905 1586</a>
-        </p>
       </div>
 
       <div class="form-card" id="contacto">
@@ -996,49 +1035,18 @@
           <div class="form-head">
             <div>
               <h2>Cuéntanos tu caso</h2>
-              <p>Evaluación gratuita y sin compromiso.</p>
+              <p>Primera evaluación gratuita y sin compromiso</p>
             </div>
-           
           </div>
 
           <div class="form-body">
-            <div class="f-group">
-              <label class="f-label" for="nombre">Nombre completo *</label>
-              <input type="text" id="nombre" name="nombre" class="f-input" placeholder="Nombre completo *" required autocomplete="name">
-            </div>
-
             <div class="f-row">
-              <div class="f-group">
-                <label class="f-label" for="email">Correo *</label>
-                <input type="email" id="email" name="email" class="f-input" placeholder="Correo electrónico *" required autocomplete="email">
-              </div>
-              <div class="f-group">
-                <label class="f-label" for="telefono">Teléfono <small>(opcional)</small></label>
-                <input type="tel" id="telefono" name="telefono" class="f-input" placeholder="Teléfono (opcional)" autocomplete="tel">
-              </div>
+              <input type="text" id="nombre" name="nombre" class="f-input" placeholder="Nombre completo *" aria-label="Nombre completo" required autocomplete="name">
+              <input type="email" id="email" name="email" class="f-input" placeholder="Correo *" aria-label="Correo" required autocomplete="email">
             </div>
-
             <div class="f-row">
-              <div class="f-group">
-                <label class="f-label" for="comuna">Comuna</label>
-                <select id="comuna" name="comuna" class="f-input">
-                  <option value="">Comuna</option>
-                  <option>San Felipe</option>
-                  <option>Los Andes</option>
-                  <option>Putaendo</option>
-                  <option>Santa María</option>
-                  <option>Llaillay</option>
-                  <option>Catemu</option>
-                  <option>Panquehue</option>
-                  <option>Calle Larga</option>
-                  <option>Rinconada</option>
-                  <option>San Esteban</option>
-                  <option value="otra">Otra comuna</option>
-                </select>
-              </div>
-              <div class="f-group">
-                <label class="f-label" for="area">Área legal</label>
-                <select id="area" name="area" class="f-input">
+              <input type="tel" id="telefono" name="telefono" class="f-input" placeholder="Teléfono" aria-label="Teléfono (opcional)" autocomplete="tel">
+              <select id="area" name="area" class="f-input" aria-label="Área legal">
                   <option value="">Área legal</option>
                   <optgroup label="Derecho de Familia">
                     <option>Pensión de alimentos</option>
@@ -1064,34 +1072,27 @@
                   </optgroup>
                   <option value="otro">Otro (lo describo abajo)</option>
                 </select>
-              </div>
             </div>
+            <input type="hidden" id="comuna" name="comuna" value="">
+            <textarea id="relato" name="relato" class="f-input" rows="3" placeholder="Cuéntanos brevemente tu situación *" aria-label="Describe tu situación" required></textarea>
 
-            <div class="f-group">
-              <label class="f-label" for="relato">Describe tu situación *</label>
-              <textarea id="relato" name="relato" class="f-input" rows="4" placeholder="Describe tu situación *" required></textarea>
+            <div class="upload-area" id="upload-area">
+              <input type="file" id="archivos" name="archivos" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="mostrarArchivos(this)" aria-label="Adjuntar documentos (opcional)">
+              <span class="upload-ico">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="upload-text"><strong>Adjuntar documentos</strong> (opcional) · PDF, Word o imagen, máx. 10 MB</span>
             </div>
-
-            <div class="f-group">
-              <div class="upload-area" id="upload-area">
-                <input type="file" id="archivos" name="archivos" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onchange="mostrarArchivos(this)" aria-label="Adjuntar documentos (opcional)">
-                <span class="upload-ico">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                </span>
-                <span class="upload-text"><strong>Adjuntar documentos</strong> (opcional)<br><span class="u-hint">PDF, Word, JPG o PNG · máx. 10 MB c/u</span></span>
-              </div>
-              <div class="file-list" id="file-list"></div>
-            </div>
+            <div class="file-list" id="file-list"></div>
 
             <div class="consent-row">
               <input type="checkbox" id="consentimiento" name="consentimiento" required>
-              <label for="consentimiento">Autorizo el tratamiento de mis datos para esta consulta, conforme a la <a href="https://www.santanaycia.cl/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</label>
+              <label for="consentimiento">Autorizo el tratamiento de mis datos conforme a la <a href="https://www.santanaycia.cl/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</label>
             </div>
 
             <div id="error-msg">Complete los campos obligatorios (*) y acepte la política de privacidad.</div>
 
-            <button type="submit" class="form-submit"><span class="btn-label">Enviar consulta confidencial</span><svg><use href="#i-send"/></svg></button>
-            <p class="form-foot"><svg><use href="#i-lock"/></svg>Protegido por el secreto profesional · Respuesta en máx. 24 h hábiles</p>
+            <button type="submit" class="form-submit"><span class="btn-label">Enviar consulta confidencial</span><svg><use href="#i-arrow"/></svg></button>
           </div>
         </form>
 
