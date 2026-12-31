@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Abogados por Ocupación Ilegal en Chile | Santana &amp; Cía</title>
-  <meta name="description" content="¿Ocuparon ilegalmente su casa, parcela o terreno? Abogados para desalojar ocupantes y recuperar su propiedad en todo Chile. Primera evaluación sin costo.">
+  <meta name="description" content="¿Ocuparon ilegalmente tu casa, parcela o terreno? Abogados para desalojar ocupantes y recuperar tu propiedad en todo Chile. Primera evaluación sin costo.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="Santana &amp; Cía Abogados">
   <meta name="theme-color" content="#ffffff">
@@ -19,12 +19,12 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.santanaycia.cl/ocupacion-ilegal">
-  <meta property="og:title" content="¿Ocuparon su propiedad? Abogados en todo Chile">
+  <meta property="og:title" content="¿Ocuparon tu propiedad? Abogados en todo Chile">
   <meta property="og:description" content="Recuperamos casas, parcelas y terrenos ocupados ilegalmente. Primera evaluación sin costo.">
   <meta property="og:image" content="https://www.santanaycia.cl/og-ocupacion-ilegal.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Santana &amp; Cía Abogados: ¿Ocuparon ilegalmente su propiedad?">
+  <meta property="og:image:alt" content="Santana &amp; Cía Abogados: ¿Ocuparon ilegalmente tu propiedad?">
   <meta property="og:locale" content="es_CL">
   <meta property="og:site_name" content="Santana &amp; Cía Abogados">
   <meta name="twitter:card" content="summary_large_image">
@@ -161,7 +161,7 @@
      "name": "¿Cuánto cuesta el abogado?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "La primera evaluación es sin costo. Según el caso, le entregamos un presupuesto por escrito antes de comenzar. Puede pagar con tarjeta, en hasta 12 cuotas sin interés."
+      "text": "La primera evaluación es sin costo. Según el caso, te entregamos un presupuesto por escrito antes de comenzar. Puedes pagar con tarjeta, en hasta 12 cuotas sin interés."
      }
     },
     {
@@ -177,7 +177,7 @@
      "name": "¿Qué documentos necesito?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "La inscripción de dominio vigente, fotos o videos de la ocupación y cualquier denuncia o parte policial. Si le falta algo, escríbanos igual y le decimos cómo obtenerlo."
+      "text": "La inscripción de dominio vigente, fotos o videos de la ocupación y cualquier denuncia o parte policial. Si te falta algo, escríbenos igual y te decimos cómo obtenerlo."
      }
     },
     {
@@ -220,20 +220,10 @@
     .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
 
     .screen { position: relative; overflow: hidden; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-    .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; background-size: cover; will-change: transform; }
-    /* Fondo en movimiento: la foto del sur siempre está debajo; en pantallas anchas se alternan otras dos */
+    .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; will-change: transform; }
+    /* Zoom lento de la foto de fondo */
     img.bg { animation: pan-a 30s ease-in-out infinite alternate; }
-    .bg-2, .bg-3 { display: none; }
     @keyframes pan-a { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2.5%, 1.5%); } }
-    @keyframes pan-b { from { transform: scale(1.16) translate(2.5%, 0); } to { transform: scale(1.06) translate(-2%, 0); } }
-    @keyframes pan-c { from { transform: scale(1.03); } to { transform: scale(1.16) translate(1.5%, -2%); } }
-    @keyframes ver-2 { 0%, 30% { opacity: 0; } 36%, 69% { opacity: 1; } 70%, 100% { opacity: 0; } }
-    @keyframes ver-3 { 0%, 63% { opacity: 0; } 69%, 94% { opacity: 1; } 100% { opacity: 0; } }
-    @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-      .bg-2, .bg-3 { display: block; opacity: 0; }
-      .bg-2 { background-image: url(/hero-tribunales.webp); background-position: center 12%; animation: ver-2 30s linear infinite, pan-b 30s linear infinite; }
-      .bg-3 { background-image: url(/hero-santiago.webp); background-position: center 75%; animation: ver-3 30s linear infinite, pan-c 30s linear infinite; }
-    }
     @media (prefers-reduced-motion: reduce) { img.bg { animation: none; } }
     .screen::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,39,64,0.6) 0, rgba(14,39,64,0) 130px), linear-gradient(90deg, rgba(14,39,64,0.82) 0%, rgba(14,39,64,0.64) 45%, rgba(14,39,64,0.12) 100%); }
 
@@ -335,14 +325,12 @@
   </header>
 
   <img class="bg" src="/hero-sur-de-chile.webp" alt="" width="1680" height="1120" fetchpriority="high">
-  <div class="bg bg-2" aria-hidden="true"></div>
-  <div class="bg bg-3" aria-hidden="true"></div>
 
   <main class="center">
     <div class="wrap cols">
 
         <div>
-          <h1>¿Ocuparon ilegalmente su propiedad?</h1>
+          <h1>¿Ocuparon ilegalmente tu propiedad?</h1>
           <p class="lead">Recuperamos casas, parcelas y terrenos en todo Chile. Primera evaluación sin costo.</p>
         </div>
 
@@ -369,7 +357,7 @@
               <div class="g g2">
                 <label for="tipo">Propiedad</label>
                 <select class="in" id="tipo" required>
-                  <option value="">Elija una</option>
+                  <option value="">Elige una</option>
                   <option>Casa o departamento</option>
                   <option>Parcela</option>
                   <option>Terreno o sitio</option>
@@ -379,7 +367,7 @@
               <div class="g g2">
                 <label for="region">Región</label>
                 <select class="in" id="region" required>
-                  <option value="">Elija una</option>
+                  <option value="">Elige una</option>
                   <option>Arica y Parinacota</option>
                   <option>Tarapacá</option>
                   <option>Antofagasta</option>
@@ -411,8 +399,8 @@
 
           <div id="ok" tabindex="-1" hidden>
             <svg aria-hidden="true"><use href="#i-check"/></svg>
-            <h2>Recibimos su caso</h2>
-            <p>Un abogado lo revisará y le escribirá en un máximo de 24 horas hábiles al correo indicado.</p>
+            <h2>Recibimos tu caso</h2>
+            <p>Un abogado lo revisará y te escribirá en un máximo de 24 horas hábiles al correo indicado.</p>
             <p><strong id="codigo"></strong></p>
           </div>
         </div>
@@ -420,7 +408,7 @@
     </div>
   </main>
 
-  <p class="wrap urgent">¿Está ocurriendo ahora? Llame a Carabineros al 133.</p>
+  <p class="wrap urgent">¿Está ocurriendo ahora? Llama a Carabineros al 133.</p>
   </div>
 
   <!-- Mismo texto y orden que el FAQPage del head -->
@@ -433,7 +421,7 @@
       </details>
       <details>
         <summary>¿Cuánto cuesta el abogado?</summary>
-        <p>La primera evaluación es sin costo. Según el caso, le entregamos un presupuesto por escrito antes de comenzar. Puede pagar con tarjeta, <a href="https://www.santanaycia.cl/formas-de-pago">en hasta 12 cuotas sin interés</a>.</p>
+        <p>La primera evaluación es sin costo. Según el caso, te entregamos un presupuesto por escrito antes de comenzar. Puedes pagar con tarjeta, <a href="https://www.santanaycia.cl/formas-de-pago">en hasta 12 cuotas sin interés</a>.</p>
       </details>
       <details>
         <summary>¿Carabineros puede sacar a los ocupantes?</summary>
@@ -441,7 +429,7 @@
       </details>
       <details>
         <summary>¿Qué documentos necesito?</summary>
-        <p>La inscripción de dominio vigente, fotos o videos de la ocupación y cualquier denuncia o parte policial. Si le falta algo, escríbanos igual y le decimos cómo obtenerlo.</p>
+        <p>La inscripción de dominio vigente, fotos o videos de la ocupación y cualquier denuncia o parte policial. Si te falta algo, escríbenos igual y te decimos cómo obtenerlo.</p>
       </details>
       <details>
         <summary>¿Atienden en mi región?</summary>
@@ -485,9 +473,9 @@
         return !ok;
       });
       if (malos.length) {
-        msg.textContent = malos[0].id === 'email' && malos[0].value.trim() ? 'Revise el correo: parece incompleto.'
-          : malos[0].id === 'consentimiento' ? 'Para enviar, acepte la política de privacidad.'
-          : 'Complete los campos marcados en rojo.';
+        msg.textContent = malos[0].id === 'email' && malos[0].value.trim() ? 'Revisa el correo: parece incompleto.'
+          : malos[0].id === 'consentimiento' ? 'Para enviar, acepta la política de privacidad.'
+          : 'Completa los campos marcados en rojo.';
         malos[0].focus();
         return;
       }
@@ -516,13 +504,13 @@
         const data = await res.json();
         if (data.success !== true) throw new Error('envío rechazado');
         form.hidden = true;
-        $('codigo').textContent = 'Código de su consulta: ' + codigo;
+        $('codigo').textContent = 'Código de tu consulta: ' + codigo;
         $('ok').hidden = false;
         $('ok').focus();
       } catch {
         btn.disabled = false;
         btn.textContent = 'Enviar mi caso';
-        msg.textContent = 'No se pudo enviar. Inténtelo de nuevo o escríbanos a contacto@santanaycia.cl.';
+        msg.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbenos a contacto@santanaycia.cl.';
       }
     });
   </script>
