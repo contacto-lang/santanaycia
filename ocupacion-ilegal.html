@@ -219,9 +219,23 @@
     :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
 
-    .screen { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-    .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-    .screen::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14,39,64,0.8) 0%, rgba(14,39,64,0.6) 45%, rgba(14,39,64,0.12) 100%); }
+    .screen { position: relative; overflow: hidden; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; background-size: cover; will-change: transform; }
+    /* Fondo en movimiento: la foto del sur siempre está debajo; en pantallas anchas se alternan otras dos */
+    img.bg { animation: pan-a 30s ease-in-out infinite alternate; }
+    .bg-2, .bg-3 { display: none; }
+    @keyframes pan-a { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2.5%, 1.5%); } }
+    @keyframes pan-b { from { transform: scale(1.16) translate(2.5%, 0); } to { transform: scale(1.06) translate(-2%, 0); } }
+    @keyframes pan-c { from { transform: scale(1.03); } to { transform: scale(1.16) translate(1.5%, -2%); } }
+    @keyframes ver-2 { 0%, 30% { opacity: 0; } 36%, 69% { opacity: 1; } 70%, 100% { opacity: 0; } }
+    @keyframes ver-3 { 0%, 63% { opacity: 0; } 69%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+      .bg-2, .bg-3 { display: block; opacity: 0; }
+      .bg-2 { background-image: url(/hero-tribunales.webp); background-position: center 12%; animation: ver-2 30s linear infinite, pan-b 30s linear infinite; }
+      .bg-3 { background-image: url(/hero-santiago.webp); background-position: center 75%; animation: ver-3 30s linear infinite, pan-c 30s linear infinite; }
+    }
+    @media (prefers-reduced-motion: reduce) { img.bg { animation: none; } }
+    .screen::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,39,64,0.6) 0, rgba(14,39,64,0) 130px), linear-gradient(90deg, rgba(14,39,64,0.82) 0%, rgba(14,39,64,0.64) 45%, rgba(14,39,64,0.12) 100%); }
 
     header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 1rem; }
     .logo { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: 0.05em; text-decoration: none; line-height: 1.2; }
@@ -230,9 +244,14 @@
     .wa svg { width: 20px; height: 20px; }
 
     .center { flex: 1; padding: clamp(0.5rem, calc(14vh - 55px), 7rem) 0 1rem; }
-    .cols { display: grid; grid-template-columns: 1fr 500px; gap: 3.5rem; align-items: start; }
+    .cols { display: grid; grid-template-columns: 1fr 500px; grid-template-rows: auto 1fr; gap: 1.3rem 3.5rem; align-items: start; }
+    .cols > .card { grid-column: 2; grid-row: 1 / span 2; }
     h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 1.1rem; text-wrap: balance; }
     .lead { font-size: 18px; max-width: 430px; }
+    .extras { list-style: none; display: grid; gap: 0.35rem; font-size: 15px; }
+    .extras a { display: inline-flex; align-items: center; gap: 10px; min-height: 30px; font-weight: 600; text-decoration: none; }
+    .extras a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .extras svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 
     .card { background: #fff; color: var(--ink); border-radius: 12px; box-shadow: 0 24px 60px -18px rgba(14,39,64,0.5); padding: 1.4rem; }
     .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 0.7rem; }
@@ -285,7 +304,9 @@
     @media (max-width: 900px) {
       .screen::before { background: linear-gradient(180deg, rgba(14,39,64,0.78) 0%, rgba(14,39,64,0.55) 100%); }
       .center { padding: 0.75rem 0 1.5rem; }
-      .cols { grid-template-columns: minmax(0, 520px); justify-content: center; gap: 1.5rem; }
+      .cols { grid-template-columns: minmax(0, 520px); grid-template-rows: none; justify-content: center; gap: 1.3rem; }
+      .cols > .card { grid-column: 1; grid-row: 2; }
+      .extras a { min-height: 40px; }
       .wrap { padding: 0 1.15rem; }
       header .wrap { height: 64px; }
       .wa .num { display: none; }
@@ -314,6 +335,8 @@
   </header>
 
   <img class="bg" src="/hero-sur-de-chile.webp" alt="" width="1680" height="1120" fetchpriority="high">
+  <div class="bg bg-2" aria-hidden="true"></div>
+  <div class="bg bg-3" aria-hidden="true"></div>
 
   <main class="center">
     <div class="wrap cols">
@@ -322,6 +345,11 @@
           <h1>¿Ocuparon ilegalmente su propiedad?</h1>
           <p class="lead">Recuperamos casas, parcelas y terrenos en todo Chile. Primera evaluación sin costo.</p>
         </div>
+
+        <ul class="extras">
+          <li><a href="mailto:contacto@santanaycia.cl?subject=Ocupaci%C3%B3n%20ilegal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>contacto@santanaycia.cl</a></li>
+          <li><a href="https://www.santanaycia.cl/formas-de-pago"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Pago con tarjeta, hasta 12 cuotas sin interés</a></li>
+        </ul>
 
         <div class="card" id="formulario">
           <form id="f" novalidate>
