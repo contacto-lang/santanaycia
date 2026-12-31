@@ -1217,7 +1217,7 @@
         <form id="contacto-form" novalidate>
           <div class="form-head">
             <div>
-              <h2>Cuéntenos su situación</h2>
+              <h2>Cuéntanos tu caso</h2>
               <p>Analizamos cada caso antes de responder.</p>
             </div>
            
@@ -1241,7 +1241,7 @@
             <div class="f-group">
               <label class="f-label" for="materia">Situación *</label>
               <select id="materia" name="materia" class="f-input" required>
-                <option value="">¿Cuál es su situación? *</option>
+                <option value="">¿Cuál es tu situación? *</option>
                 <option>El arrendatario no paga la renta</option>
                 <option>Contrato vencido — el arrendatario no se va</option>
                 <option>Quiero terminar un arriendo mes a mes (desahucio)</option>
@@ -1251,7 +1251,7 @@
                 <option>El arrendatario se opuso a la demanda</option>
                 <option>Subarriendo sin autorización</option>
                 <option>Cobro de garantía</option>
-                <option value="otro">Otra situación (describa abajo)</option>
+                <option value="otro">Otra situación (descríbela abajo)</option>
               </select>
             </div>
             <div class="f-row">
@@ -1291,7 +1291,7 @@
             </div>
             <div class="f-group">
               <label class="f-label" for="relato">Descripción de la situación *</label>
-              <textarea id="relato" name="relato" class="f-input" rows="4" placeholder="Describa su caso: desde cuándo no paga, si hay contrato escrito, daños o intentos de acuerdo *" required></textarea>
+              <textarea id="relato" name="relato" class="f-input" rows="4" placeholder="Describe tu caso: desde cuándo no paga, si hay contrato escrito, daños o intentos de acuerdo *" required></textarea>
             </div>
             <div class="f-group">
               <div class="upload-area" id="upload-area">
@@ -1311,7 +1311,7 @@
               <label for="veracidad">Declaro que la información entregada es verídica.</label>
             </div>
 
-            <div id="error-msg">Complete los campos obligatorios (*) y acepte ambas declaraciones.</div>
+            <div id="error-msg">Completa los campos obligatorios (*) y acepta ambas declaraciones.</div>
 
             <button type="submit" class="form-submit"><span class="btn-label">Enviar consulta confidencial</span><svg><use href="#i-send"/></svg></button>
             <p class="form-foot"><svg><use href="#i-lock"/></svg>Protegido por el secreto profesional · Respuesta en máx. 24 h hábiles</p>
@@ -1321,7 +1321,7 @@
         <div id="form-success">
           <div class="ok-ico"><svg><use href="#i-check"/></svg></div>
           <h3>Consulta recibida</h3>
-          <p>Analizaremos el caso y nos comunicaremos en un plazo máximo de 24 horas hábiles al correo indicado.</p>
+          <p>Analizaremos tu caso y te contactaremos en un plazo máximo de 24 horas hábiles al correo indicado.</p>
         </div>
       </div>
 
@@ -1500,7 +1500,7 @@
         <p class="section-lead fi" data-delay="2">Respuestas directas sobre cómo recuperar tu propiedad. Si tu caso no está aquí, escríbenos.</p>
         <div class="faq-aside-card fi" data-delay="3">
           <strong>¿Su caso es distinto?</strong>
-          <p>Cuéntenos y lo evaluamos sin costo.</p>
+          <p>Cuéntanos y lo evaluamos sin costo.</p>
           <a href="#contacto">Ir al formulario →</a>
         </div>
         <a class="gbp-card fi" data-delay="3" href="https://g.page/r/CdBfZfZ1reROEBM" target="_blank" rel="noopener">
@@ -1832,12 +1832,12 @@
           document.getElementById('form-success').style.display = 'block';
           const okCode = document.createElement('p');
           okCode.style.cssText = 'margin-top:.8rem;font-weight:700;letter-spacing:.04em;color:inherit;';
-          okCode.textContent = 'Código de su consulta: #' + codigoConsulta;
+          okCode.textContent = 'Código de tu consulta: #' + codigoConsulta;
           document.getElementById('form-success').appendChild(okCode);
         } else throw new Error('FormSubmit error');
       } catch {
         setBtnState(LABEL, false);
-        setStatus('Error al enviar. Escríbanos directamente a contacto@santanaycia.cl', '#b23b3b');
+        setStatus('Error al enviar. Escríbenos directamente a contacto@santanaycia.cl', '#b23b3b');
       }
     });
 

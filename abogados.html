@@ -950,7 +950,7 @@
         <form id="contacto-form" novalidate>
           <div class="form-head">
             <div>
-              <h2>Cuéntenos su caso</h2>
+              <h2>Cuéntanos tu caso</h2>
               <p>Analizamos cada caso antes de responder.</p>
             </div>
           </div>
@@ -1013,7 +1013,7 @@
                   <option>Regularización de propiedad</option>
                   <option>Acciones posesorias</option>
                 </optgroup>
-                  <option value="otro">Otro (descríbalo abajo)</option>
+                  <option value="otro">Otro (descríbelo abajo)</option>
                 </select>
               </div>
               <div class="f-group">
@@ -1040,8 +1040,8 @@
               </div>
             </div>
             <div class="f-group">
-              <label class="f-label" for="relato">Relato de su situación *</label>
-              <textarea id="relato" name="relato" class="f-input" rows="4" placeholder="Describa su situación: ¿qué ocurrió?, ¿desde cuándo?, ¿hay un contrato o documento relevante?, ¿existe un proceso judicial en curso? Todo es confidencial. *" required></textarea>
+              <label class="f-label" for="relato">Relato de tu situación *</label>
+              <textarea id="relato" name="relato" class="f-input" rows="4" placeholder="Describe tu situación: ¿qué ocurrió?, ¿desde cuándo?, ¿hay un contrato o documento relevante?, ¿existe un proceso judicial en curso? Todo es confidencial. *" required></textarea>
             </div>
             <div class="f-group">
               <div class="upload-area" id="upload-area">
@@ -1061,7 +1061,7 @@
               <label for="veracidad">Declaro que la información entregada es verídica.</label>
             </div>
 
-            <div id="error-msg">Complete los campos obligatorios (*) y acepte ambas declaraciones.</div>
+            <div id="error-msg">Completa los campos obligatorios (*) y acepta ambas declaraciones.</div>
 
             <button type="submit" class="form-submit"><span class="btn-label">Enviar consulta confidencial</span><svg><use href="#i-send"/></svg></button>
             <p class="form-foot"><svg><use href="#i-lock"/></svg>Protegido por el secreto profesional · Respuesta en máx. 24 h hábiles</p>
@@ -1071,7 +1071,7 @@
         <div id="form-success">
           <div class="ok-ico"><svg><use href="#i-check"/></svg></div>
           <h3>Consulta recibida</h3>
-          <p>Analizaremos su caso y nos comunicaremos en un plazo máximo de 24 horas hábiles al correo indicado.</p>
+          <p>Analizaremos tu caso y te contactaremos en un plazo máximo de 24 horas hábiles al correo indicado.</p>
         </div>
       </div>
 
@@ -1283,7 +1283,7 @@
         <p class="section-lead fi" data-delay="2">Respuestas breves a las dudas más frecuentes sobre contratos, deudas, indemnizaciones y propiedad en Chile.</p>
         <div class="faq-aside-card fi" data-delay="3">
           <strong>¿Su caso es distinto?</strong>
-          <p>Cuéntenos y lo evaluamos sin costo.</p>
+          <p>Cuéntanos y lo evaluamos sin costo.</p>
           <a href="#contacto">Ir al formulario →</a>
         </div>
         <a class="gbp-card fi" data-delay="3" href="https://g.page/r/CdBfZfZ1reROEBM" target="_blank" rel="noopener">
@@ -1595,12 +1595,12 @@
           document.getElementById('form-success').style.display = 'block';
           const okCode = document.createElement('p');
           okCode.style.cssText = 'margin-top:.8rem;font-weight:700;letter-spacing:.04em;color:inherit;';
-          okCode.textContent = 'Código de su consulta: #' + codigoConsulta;
+          okCode.textContent = 'Código de tu consulta: #' + codigoConsulta;
           document.getElementById('form-success').appendChild(okCode);
         } else throw new Error('Web3Forms error');
       } catch {
         setBtnState(LABEL, false);
-        setStatus('Error al enviar. Escríbanos directamente a contacto@santanaycia.cl', '#b23b3b');
+        setStatus('Error al enviar. Escríbenos directamente a contacto@santanaycia.cl', '#b23b3b');
       }
     });
 

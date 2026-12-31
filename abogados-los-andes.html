@@ -1136,7 +1136,7 @@
               <label for="consentimiento">Autorizo el tratamiento de mis datos conforme a la <a href="https://www.santanaycia.cl/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</label>
             </div>
 
-            <div id="error-msg">Complete los campos obligatorios (*) y acepte la política de privacidad.</div>
+            <div id="error-msg">Completa los campos obligatorios (*) y acepta la política de privacidad.</div>
 
             <button type="submit" class="form-submit"><span class="btn-label">Enviar consulta confidencial</span><svg><use href="#i-arrow"/></svg></button>
           </div>
@@ -1145,7 +1145,7 @@
         <div id="form-success">
           <div class="ok-ico"><svg><use href="#i-check"/></svg></div>
           <h3>Consulta recibida</h3>
-          <p>Analizaremos su caso y nos comunicaremos en un máximo de 24 horas hábiles al correo indicado.</p>
+          <p>Analizaremos tu caso y te contactaremos en un máximo de 24 horas hábiles al correo indicado.</p>
         </div>
       </div>
 
@@ -1661,13 +1661,13 @@
           document.getElementById('form-success').style.display = 'block';
           const okCode = document.createElement('p');
           okCode.style.cssText = 'margin-top:.8rem;font-weight:700;letter-spacing:.04em;color:inherit;';
-          okCode.textContent = 'Código de su consulta: #' + codigoConsulta;
+          okCode.textContent = 'Código de tu consulta: #' + codigoConsulta;
           document.getElementById('form-success').appendChild(okCode);
         } else throw new Error();
       } catch {
         btnLabel.textContent = LABEL;
         btn.disabled = false;
-        showFormError('Error al enviar. Escríbanos directamente a contacto@santanaycia.cl');
+        showFormError('Error al enviar. Escríbenos directamente a contacto@santanaycia.cl');
       }
     });
 

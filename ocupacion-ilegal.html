@@ -233,7 +233,7 @@
     .wa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; text-shadow: 0 1px 6px rgba(14,39,64,0.7); }
     .wa svg { width: 20px; height: 20px; }
 
-    .center { flex: 1; padding: clamp(0.5rem, calc(14vh - 55px), 7rem) 0 1rem; }
+    .center { flex: 1; padding: clamp(0.5rem, calc(16vh - 80px), 7rem) 0 1rem; }
     .cols { display: grid; grid-template-columns: 1fr 500px; grid-template-rows: auto 1fr; gap: 1.3rem 3.5rem; align-items: start; }
     .cols > .card { grid-column: 2; grid-row: 1 / span 2; }
     h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 1.1rem; text-wrap: balance; }
@@ -243,7 +243,7 @@
     .extras a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .extras svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 
-    .card { background: #fff; color: var(--ink); border-radius: 12px; box-shadow: 0 24px 60px -18px rgba(14,39,64,0.5); padding: 1.4rem; }
+    .card { background: #fff; color: var(--ink); border-radius: 12px; box-shadow: 0 24px 60px -18px rgba(14,39,64,0.5); padding: 1.2rem 1.4rem; }
     .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 0.7rem; }
     .g3 { grid-column: span 3; }
     .g2 { grid-column: span 2; }
@@ -255,7 +255,7 @@
     .in[aria-invalid="true"] { border-color: var(--error); }
     select.in { appearance: none; -webkit-appearance: none; padding-right: 2.2rem; text-overflow: ellipsis;
       background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235c7186' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 11px; }
-    textarea.in { display: block; resize: vertical; min-height: 68px; }
+    textarea.in { display: block; resize: vertical; min-height: 62px; }
     .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 0.75rem; }
     .consent input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--celeste-d); flex-shrink: 0; }
     .consent a { color: var(--celeste-d); }
@@ -268,6 +268,7 @@
     .send:disabled { opacity: .6; cursor: default; }
     #ok { padding: 2rem 0.5rem; text-align: center; }
     #ok svg { width: 40px; height: 40px; color: var(--ok); }
+    #f h2 { font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1; color: var(--navy); margin-bottom: 0.7rem; }
     #ok h2 { font-family: var(--serif); font-size: 30px; font-weight: 600; color: var(--navy); line-height: 1.2; }
     #ok p { color: var(--muted); font-size: 15px; margin-top: 0.6rem; }
     #ok:focus { outline: none; }
@@ -341,6 +342,7 @@
 
         <div class="card" id="formulario">
           <form id="f" novalidate>
+            <h2>Cuéntanos tu caso</h2>
             <div class="row">
               <div class="g g3 full">
                 <label for="nombre">Nombre</label>
