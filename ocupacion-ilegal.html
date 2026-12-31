@@ -101,7 +101,7 @@
    "@id": "https://www.santanaycia.cl/ocupacion-ilegal#servicio",
    "name": "Recuperación de propiedades ocupadas ilegalmente",
    "serviceType": "Abogado por ocupación ilegal, usurpación y toma de inmuebles",
-   "description": "Representación de propietarios para recuperar casas, parcelas, terrenos y otros inmuebles ocupados ilegalmente en Chile, por vía penal (Ley 21.633) o civil (acción reivindicatoria y querella posesoria).",
+   "description": "Representación de propietarios para recuperar casas, parcelas, terrenos y otros inmuebles ocupados ilegalmente en Chile, por vía penal (Ley 21.633) o ante tribunales civiles, según el caso.",
    "url": "https://www.santanaycia.cl/ocupacion-ilegal",
    "provider": {
     "@id": "https://www.santanaycia.cl/#organization"
@@ -153,7 +153,7 @@
      "name": "¿Cómo se desaloja a ocupantes ilegales en Chile?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Hay dos vías. En la penal, la Ley 21.633 permite que la víctima pida al juez el desalojo con fuerza pública en cualquier etapa del procedimiento, acreditando la inscripción del inmueble y la ocupación. En la civil, según el caso, corresponde una acción reivindicatoria o una querella posesoria, que debe iniciarse dentro de un año."
+      "text": "Cuando la ocupación constituye delito, la Ley 21.633 permite que la víctima pida al juez el desalojo con fuerza pública en cualquier etapa del procedimiento, acreditando la inscripción del inmueble y la ocupación. Los demás conflictos de propiedad y las ocupaciones sin título que no son penales se tramitan en tribunales civiles."
      }
     },
     {
@@ -223,35 +223,37 @@
     .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
     .screen::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14,39,64,0.8) 0%, rgba(14,39,64,0.6) 45%, rgba(14,39,64,0.12) 100%); }
 
-    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 1rem; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 1rem; }
     .logo { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: 0.05em; text-decoration: none; line-height: 1.2; }
     .logo span { display: block; font-family: var(--sans); font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 2px; }
     .wa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; text-shadow: 0 1px 6px rgba(14,39,64,0.7); }
     .wa svg { width: 20px; height: 20px; }
 
-    .center { flex: 1; display: flex; align-items: center; padding: 1.5rem 0; }
-    .cols { display: grid; grid-template-columns: 1fr 430px; gap: 4rem; align-items: center; }
-    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 1.1rem; text-wrap: balance; }
+    .center { flex: 1; padding: clamp(0.5rem, calc(14vh - 55px), 7rem) 0 1rem; }
+    .cols { display: grid; grid-template-columns: 1fr 500px; gap: 3.5rem; align-items: start; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(40px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 1.1rem; text-wrap: balance; }
     .lead { font-size: 18px; max-width: 430px; }
 
-    .card { background: #fff; color: var(--ink); border-radius: 12px; box-shadow: 0 24px 60px -18px rgba(14,39,64,0.5); padding: 1.6rem; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
-    .g { margin-bottom: 0.8rem; min-width: 0; }
+    .card { background: #fff; color: var(--ink); border-radius: 12px; box-shadow: 0 24px 60px -18px rgba(14,39,64,0.5); padding: 1.4rem; }
+    .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 0.7rem; }
+    .g3 { grid-column: span 3; }
+    .g2 { grid-column: span 2; }
+    .g { margin-bottom: 0.65rem; min-width: 0; }
     .g label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
     .g small { font-weight: 500; color: var(--muted); }
-    .in { width: 100%; min-height: 44px; padding: 0.55rem 0.8rem; border: 1px solid #c3d3e1; border-radius: 7px; font: inherit; color: var(--ink); background: #fff; }
+    .in { width: 100%; min-height: 42px; padding: 0.45rem 0.75rem; border: 1px solid #c3d3e1; border-radius: 7px; font: inherit; color: var(--ink); background: #fff; }
     .in:focus { outline: none; border-color: var(--celeste); box-shadow: 0 0 0 3px rgba(44,134,201,0.18); }
     .in[aria-invalid="true"] { border-color: var(--error); }
     select.in { appearance: none; -webkit-appearance: none; padding-right: 2.2rem; text-overflow: ellipsis;
       background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235c7186' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 11px; }
-    textarea.in { display: block; resize: vertical; min-height: 84px; }
-    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 0.9rem; }
+    textarea.in { display: block; resize: vertical; min-height: 68px; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 0.75rem; }
     .consent input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--celeste-d); flex-shrink: 0; }
     .consent a { color: var(--celeste-d); }
     .trap { display: none; }
     #msg { font-size: 14px; color: var(--error); margin-bottom: 0.7rem; }
     #msg:empty { display: none; }
-    .send { width: 100%; min-height: 50px; border: 0; border-radius: 8px; cursor: pointer; background: var(--celeste-d); color: #fff; font: 700 15px var(--sans); transition: background .2s; }
+    .send { width: 100%; min-height: 46px; border: 0; border-radius: 8px; cursor: pointer; background: var(--celeste-d); color: #fff; font: 700 15px var(--sans); transition: background .2s; }
     .send:hover { background: var(--navy); }
     .send:focus-visible { outline-color: var(--celeste); }
     .send:disabled { opacity: .6; cursor: default; }
@@ -262,7 +264,7 @@
     #ok:focus { outline: none; }
     [hidden] { display: none !important; }
 
-    .screen .urgent { padding-top: 1rem; padding-bottom: 1.4rem; font-size: 14px; }
+    .screen .urgent { padding-top: 0.25rem; padding-bottom: 1rem; font-size: 14px; }
 
     .faq { background: #fff; color: var(--ink); padding: 3.5rem 0; }
     .faq .wrap { max-width: 800px; }
@@ -282,7 +284,7 @@
 
     @media (max-width: 900px) {
       .screen::before { background: linear-gradient(180deg, rgba(14,39,64,0.78) 0%, rgba(14,39,64,0.55) 100%); }
-      .center { align-items: flex-start; padding: 0.75rem 0 1.5rem; }
+      .center { padding: 0.75rem 0 1.5rem; }
       .cols { grid-template-columns: minmax(0, 520px); justify-content: center; gap: 1.5rem; }
       .wrap { padding: 0 1.15rem; }
       header .wrap { height: 64px; }
@@ -290,6 +292,9 @@
       h1 { font-size: clamp(36px, 10vw, 48px); margin-bottom: 0.6rem; }
       .lead { font-size: 16px; }
       .card { padding: 1.2rem 1.1rem; }
+      .full { grid-column: 1 / -1; }
+      .g2 { grid-column: span 3; }
+      textarea.in { min-height: 84px; }
     }
   </style>
 </head>
@@ -320,22 +325,20 @@
 
         <div class="card" id="formulario">
           <form id="f" novalidate>
-            <div class="g">
-              <label for="nombre">Nombre</label>
-              <input class="in" type="text" id="nombre" required autocomplete="name">
-            </div>
             <div class="row">
-              <div class="g">
+              <div class="g g3 full">
+                <label for="nombre">Nombre</label>
+                <input class="in" type="text" id="nombre" required autocomplete="name">
+              </div>
+              <div class="g g3">
                 <label for="email">Correo</label>
                 <input class="in" type="email" id="email" required autocomplete="email">
               </div>
-              <div class="g">
+              <div class="g g2">
                 <label for="telefono">Teléfono <small>(opcional)</small></label>
                 <input class="in" type="tel" id="telefono" autocomplete="tel">
               </div>
-            </div>
-            <div class="row">
-              <div class="g">
+              <div class="g g2">
                 <label for="tipo">Propiedad</label>
                 <select class="in" id="tipo" required>
                   <option value="">Elija una</option>
@@ -345,7 +348,7 @@
                   <option>Otra</option>
                 </select>
               </div>
-              <div class="g">
+              <div class="g g2">
                 <label for="region">Región</label>
                 <select class="in" id="region" required>
                   <option value="">Elija una</option>
@@ -370,7 +373,7 @@
             </div>
             <div class="g">
               <label for="relato">¿Qué ocurrió?</label>
-              <textarea class="in" id="relato" rows="3" required placeholder="Quién ocupa y desde cuándo"></textarea>
+              <textarea class="in" id="relato" rows="2" required placeholder="Quién ocupa y desde cuándo"></textarea>
             </div>
             <input class="trap" type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="consent"><input type="checkbox" id="consentimiento" required><span>Autorizo el uso de mis datos para esta consulta según la <a href="https://www.santanaycia.cl/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
@@ -398,7 +401,7 @@
       <h2>Preguntas frecuentes</h2>
       <details>
         <summary>¿Cómo se desaloja a ocupantes ilegales en Chile?</summary>
-        <p>Hay dos vías. En la penal, la <a href="https://www.bcn.cl/leychile/navegar?idLey=21633" target="_blank" rel="noopener">Ley 21.633</a> permite que la víctima pida al juez el desalojo con fuerza pública en cualquier etapa del procedimiento, acreditando la inscripción del inmueble y la ocupación. En la civil, según el caso, corresponde una acción reivindicatoria o una querella posesoria, que debe iniciarse dentro de un año.</p>
+        <p>Cuando la ocupación constituye delito, la <a href="https://www.bcn.cl/leychile/navegar?idLey=21633" target="_blank" rel="noopener">Ley 21.633</a> permite que la víctima pida al juez el desalojo con fuerza pública en cualquier etapa del procedimiento, acreditando la inscripción del inmueble y la ocupación. Los demás conflictos de propiedad y las ocupaciones sin título que no son penales se tramitan en tribunales civiles.</p>
       </details>
       <details>
         <summary>¿Cuánto cuesta el abogado?</summary>
