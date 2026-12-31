@@ -1196,7 +1196,7 @@
             </div>
             <div class="hf-files" id="hf-files"></div>
           </div>
-          <div id="hf-error" data-en="Please complete the required fields (*) and accept the privacy policy.">Complete los campos obligatorios (*) y acepte la política de privacidad.</div>
+          <div id="hf-error" data-en="Please complete the required fields (*) and accept the privacy policy.">Completa los campos obligatorios (*) y acepta la política de privacidad.</div>
           <div class="hf-consent">
             <input type="checkbox" id="consentimiento">
             <label for="consentimiento" data-en="I authorize the processing of my data in accordance with the &lt;a href=&quot;https://www.santanaycia.cl/privacidad&quot; target=&quot;_blank&quot; style=&quot;color:var(--celeste);&quot;&gt;privacy policy&lt;/a&gt;.">Autorizo el tratamiento de mis datos conforme a la <a href="https://www.santanaycia.cl/privacidad" target="_blank" style="color:var(--celeste);">política de privacidad</a>.</label>
@@ -1402,7 +1402,7 @@
         </div>
       </div>
       <div class="abroad-foot fade-in">
-        <a href="#hero-form" data-en="Tell us about your case →">Cuéntenos su caso →</a>
+        <a href="#hero-form" data-en="Tell us about your case →">Cuéntanos tu caso →</a>
         <span data-en="Free initial assessment · Reply within 24 business hours">Primera evaluación sin costo · Respuesta en máx. 24 h hábiles</span>
       </div>
     </div>
@@ -1637,7 +1637,7 @@
     i18nPlaceholders.forEach(el => { el.dataset.esPlaceholder = el.getAttribute('placeholder'); });
 
     const uiStrings = {
-      es: { sending: 'Enviando…', submit: 'Enviar consulta confidencial →', error: 'Error al enviar. Escríbanos directamente a contacto@santanaycia.cl' },
+      es: { sending: 'Enviando…', submit: 'Enviar consulta confidencial →', error: 'Error al enviar. Escríbenos directamente a contacto@santanaycia.cl' },
       en: { sending: 'Sending…', submit: 'Send confidential inquiry →', error: 'Something went wrong. Please email us directly at contacto@santanaycia.cl' }
     };
 
@@ -1784,7 +1784,7 @@
           document.getElementById('hf-success').style.display = 'block';
           const okCode = document.createElement('p');
           okCode.style.cssText = 'margin-top:.8rem;font-weight:700;letter-spacing:.04em;color:inherit;';
-          okCode.textContent = (currentLang === 'en' ? 'Your inquiry code: #' : 'Código de su consulta: #') + codigoConsulta;
+          okCode.textContent = (currentLang === 'en' ? 'Your inquiry code: #' : 'Código de tu consulta: #') + codigoConsulta;
           document.getElementById('hf-success').appendChild(okCode);
         } else throw new Error('error');
       } catch {

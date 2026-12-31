@@ -794,9 +794,9 @@
 
       <div class="hero-copy">
         <p class="hero-eyebrow"><b>Contacto</b> Consulta legal confidencial</p>
-        <h1 class="hero-title">Cuéntenos <em>su caso</em></h1>
+        <h1 class="hero-title">Cuéntanos <em>tu caso</em></h1>
         <p class="hero-sub-m">Familia, civil, herencias o arriendo. Sin costo, sin compromiso.</p>
-        <p class="hero-sub">Familia, civil, herencias o arriendo. Cuéntenos su situación con la confianza de que será revisada por un abogado del estudio. Sin costo, sin compromiso.</p>
+        <p class="hero-sub">Familia, civil, herencias o arriendo. Cuéntanos tu situación con la confianza de que será revisada por un abogado del estudio. Sin costo, sin compromiso.</p>
         <ul class="hero-checks">
           <li><span class="check-ico"><svg><use href="#i-check"/></svg></span>Confidencial</li>
           <li><span class="check-ico"><svg><use href="#i-check"/></svg></span>Atención personalizada</li>
@@ -826,8 +826,8 @@
         <form id="contacto-form" novalidate>
           <div class="form-head">
             <div>
-              <h2>Describa su situación</h2>
-              <p>Mientras más detalle nos entregue, más precisa será nuestra primera orientación.</p>
+              <h2>Describe tu situación</h2>
+              <p>Mientras más detalle nos entregues, más precisa será nuestra primera orientación.</p>
             </div>
           </div>
           <div class="form-body">
@@ -882,8 +882,8 @@
               </select>
             </div>
             <div class="f-group">
-              <label class="f-label" for="relato">Describa su situación *</label>
-              <textarea id="relato" name="relato" class="f-input" rows="5" placeholder="Cuéntenos qué ocurrió, desde cuándo y cuál es su principal preocupación. *" required></textarea>
+              <label class="f-label" for="relato">Describe tu situación *</label>
+              <textarea id="relato" name="relato" class="f-input" rows="5" placeholder="Cuéntanos qué ocurrió, desde cuándo y cuál es tu principal preocupación. *" required></textarea>
             </div>
             <div class="f-group">
               <div class="upload-area" id="upload-area">
@@ -897,16 +897,16 @@
               <input type="checkbox" id="consentimiento" name="consentimiento" required>
               <label for="consentimiento">Autorizo el tratamiento de mis datos para esta consulta, conforme a la <a href="https://www.santanaycia.cl/privacidad" target="_blank" rel="noopener">política de privacidad</a> de Santana &amp; Cía Abogados.</label>
             </div>
-            <div id="error-msg">Complete los campos obligatorios (*) y acepte la política de privacidad.</div>
+            <div id="error-msg">Completa los campos obligatorios (*) y acepta la política de privacidad.</div>
             <button type="submit" class="form-submit"><span class="btn-label">Enviar consulta confidencial</span><svg><use href="#i-send"/></svg></button>
             <p id="form-status-msg"></p>
-            <p class="form-foot"><svg><use href="#i-lock"/></svg>Protegido por el secreto profesional · No compartimos sus datos</p>
+            <p class="form-foot"><svg><use href="#i-lock"/></svg>Protegido por el secreto profesional · No compartimos tus datos</p>
           </div>
         </form>
         <div id="form-success">
           <div class="ok-ico"><svg><use href="#i-check"/></svg></div>
           <h3>Consulta recibida</h3>
-          <p>Analizaremos su caso y nos comunicaremos en un plazo máximo de 24 horas hábiles al correo indicado.</p>
+          <p>Analizaremos tu caso y te contactaremos en un plazo máximo de 24 horas hábiles al correo indicado.</p>
         </div>
       </div>
 
@@ -1116,12 +1116,12 @@
           document.getElementById('form-success').style.display = 'block';
           const okCode = document.createElement('p');
           okCode.style.cssText = 'margin-top:.8rem;font-weight:700;letter-spacing:.04em;color:inherit;';
-          okCode.textContent = 'Código de su consulta: #' + codigoConsulta;
+          okCode.textContent = 'Código de tu consulta: #' + codigoConsulta;
           document.getElementById('form-success').appendChild(okCode);
         } else throw new Error('error');
       } catch {
         btnLabel.textContent = LABEL; btn.disabled = false;
-        fsMsg.textContent = 'Error al enviar. Escríbanos directamente a contacto@santanaycia.cl';
+        fsMsg.textContent = 'Error al enviar. Escríbenos directamente a contacto@santanaycia.cl';
       }
     });
   </script>
