@@ -95,9 +95,11 @@
   </url>
   <url>
     <loc>https://www.santanaycia.cl/arica-abogados</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image><image:loc>https://www.santanaycia.cl/arica-morro.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.santanaycia.cl/arica-altiplano.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.santanaycia.cl/arriendo-arica</loc>
