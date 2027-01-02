@@ -339,7 +339,7 @@
   }
   </script>
 
-  <link rel="preload" as="image" href="/hero-tribunales.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/fondo-tribunales-de-justicia.webp" imagesrcset="/fondo-tribunales-de-justicia-1200.webp 1200w, /fondo-tribunales-de-justicia.webp 2000w" imagesizes="(max-width: 900px) 180vw, 100vw" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
@@ -848,6 +848,7 @@
     .hs-bg { opacity: 0; transition: opacity 1.4s ease; will-change: opacity; }
     .hs-bg.is-on { opacity: 1; }
     img.hs-bg.is-on { animation: hsZoom 9s ease-out both; }
+    .hero-img[data-slide="0"] { object-position: center 0%; filter: brightness(.7); }
     .hero-img[data-slide="1"] { object-position: center 40%; }
     .hero-img[data-slide="2"] { object-position: center 55%; }
     .hero-img[data-slide="3"] { object-position: 70% 50%; filter: brightness(.62) saturate(.85); }
@@ -1087,9 +1088,11 @@
   <section class="hero" id="hero">
     <img
       class="hero-img hs-bg is-on" data-slide="0"
-      src="/hero-tribunales.webp"
-      alt="Santana &amp; Cía — Abogados Chile"
-      width="1248" height="800"
+      src="/fondo-tribunales-de-justicia.webp"
+      srcset="/fondo-tribunales-de-justicia-1200.webp 1200w, /fondo-tribunales-de-justicia.webp 2000w"
+      sizes="(max-width: 900px) 180vw, 100vw"
+      alt="Palacio de los Tribunales de Justicia en Santiago, con la bandera de Chile"
+      width="2000" height="1250"
       loading="eager"
       fetchpriority="high"
     >
