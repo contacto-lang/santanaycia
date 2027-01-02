@@ -425,6 +425,13 @@
     footer a { text-decoration: none; }
     footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 
+    /* Aparición suave al hacer scroll. Solo se activa si hay JavaScript; sin él, todo se ve normal */
+    .rv { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+    img.rv { transform: none; clip-path: inset(0 0 14% 0); transition: opacity .9s ease, clip-path 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .rv.on { opacity: 1; transform: none; }
+    img.rv.on { clip-path: inset(0); }
+    @media print { .rv { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
+
     @media (max-width: 960px) {
       .wrap { padding: 0 1.25rem; }
       header .wrap { height: 66px; }
@@ -615,6 +622,7 @@
       <span>© 2027 Santana &amp; Cía Abogados</span>
       <nav aria-label="Pie de página">
         <a href="https://www.santanaycia.cl/">Sitio principal</a>
+        <a href="https://www.santanaycia.cl/abogados-vina-del-mar">Abogados en Viña del Mar</a>
         <a href="https://www.santanaycia.cl/honorarios">Honorarios</a>
         <a href="https://www.santanaycia.cl/formas-de-pago">Formas de pago</a>
         <a href="https://www.santanaycia.cl/privacidad">Privacidad</a>
@@ -680,6 +688,27 @@
         msg.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbenos a contacto@santanaycia.cl.';
       }
     });
+  </script>
+
+  <script>
+    /* Animaciones al hacer scroll: cada bloque aparece una sola vez */
+    (() => {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const grupos = ['.intro h2, .intro p', '.services h2, .services li', '.coast img', '.coast .txt > *', '.how h2, .how li', '.how img', '.faq h2, .faq details', '.contact .side', '.contact .card'];
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+        io.unobserve(e.target);
+        e.target.classList.add('on');
+        /* Al terminar se quitan las clases para no interferir con los efectos propios */
+        setTimeout(() => e.target.classList.remove('rv', 'on'), 2000);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      grupos.forEach(g => document.querySelectorAll(g).forEach((el, i) => {
+        if (el.getBoundingClientRect().top < innerHeight) return;
+        el.classList.add('rv');
+        el.style.setProperty('--i', Math.min(i, 3));
+        io.observe(el);
+      }));
+    })();
   </script>
 
 </body>
