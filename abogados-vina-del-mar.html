@@ -364,14 +364,15 @@
     .faq details p { color: var(--muted); padding-bottom: 1.4rem; max-width: 40em; }
     .faq details a { color: var(--blue); }
 
-    .contact { background: var(--pale); padding: var(--gap) 0; }
+    /* Líneas de oleaje muy tenues para separar el formulario del fondo */
+    .contact { background: #e3eaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cg fill='none' stroke='%230e2740' stroke-opacity='.085' stroke-width='1'%3E%3Cpath d='M0 12c40-11 80-11 120 0s80 11 120 0'/%3E%3Cpath d='M0 28c40-14 80-14 120 0s80 14 120 0'/%3E%3Cpath d='M0 44c40-10 80-10 120 0s80 10 120 0'/%3E%3Cpath d='M0 60c40-13 80-13 120 0s80 13 120 0'/%3E%3Cpath d='M0 76c40-11 80-11 120 0s80 11 120 0'/%3E%3Cpath d='M0 -4c40-11 80-11 120 0s80 11 120 0'/%3E%3C/g%3E%3C/svg%3E") center top / 240px 80px; padding: var(--gap) 0; }
     .contact .wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3rem 5rem; align-items: start; }
     .contact .side p { margin: 1.2rem 0 1.8rem; max-width: 26em; }
-    .contact .side ul { list-style: none; border-top: 1px solid #c9d3dc; max-width: 400px; }
-    .contact .side li { border-bottom: 1px solid #c9d3dc; }
+    .contact .side ul { list-style: none; border-top: 1px solid #aebdca; max-width: 400px; }
+    .contact .side li { border-bottom: 1px solid #aebdca; }
     .contact .side li a { display: flex; align-items: center; min-height: 52px; font-weight: 600; text-decoration: none; }
     .contact .side li a:hover { color: var(--blue); }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 2px; padding: clamp(1.4rem, 3vw, 2.6rem); }
+    .card { background: #fff; border-radius: 2px; box-shadow: 0 22px 50px -22px rgba(14,39,64,0.35); padding: clamp(1.4rem, 3vw, 2.6rem); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
     .g { margin-bottom: 1.1rem; min-width: 0; }
     .g label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
