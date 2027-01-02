@@ -33,7 +33,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" as="image" fetchpriority="high" href="/hero-sur-de-chile.webp">
+  <link rel="preload" as="image" fetchpriority="high" href="/hero-santiago.webp">
 
   <script type="application/ld+json">
 {
@@ -220,11 +220,18 @@
     .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
 
     .screen { position: relative; overflow: hidden; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-    .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; will-change: transform; }
-    /* Zoom lento de la foto de fondo */
-    img.bg { animation: pan-a 30s ease-in-out infinite alternate; }
-    @keyframes pan-a { from { transform: scale(1.02); } to { transform: scale(1.16) translate(-2.5%, 1.5%); } }
-    @media (prefers-reduced-motion: reduce) { img.bg { animation: none; } }
+    .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 75%; background-size: cover; will-change: transform; }
+    /* Fondo: Santiago queda siempre debajo; la casa y Tribunales aparecen encima por turnos */
+    img.bg { animation: pan-a 27s ease-in-out infinite alternate; }
+    .bg-2, .bg-3 { opacity: 0; }
+    .bg-2 { background-image: url(/fondo-restitucion.webp); background-position: center 45%; animation: ver-2 27s linear infinite, pan-b 27s linear infinite; }
+    .bg-3 { background-image: url(/fondo-palacio-tribunales.webp); background-position: center 40%; animation: ver-3 27s linear infinite, pan-c 27s linear infinite; }
+    @keyframes pan-a { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, 1%); } }
+    @keyframes pan-b { from { transform: scale(1.1) translate(2%, 0); } to { transform: scale(1.04) translate(-1%, 0); } }
+    @keyframes pan-c { from { transform: scale(1.02); } to { transform: scale(1.12) translate(1.5%, -1%); } }
+    @keyframes ver-2 { 0%, 28% { opacity: 0; } 34%, 67% { opacity: 1; } 68%, 100% { opacity: 0; } }
+    @keyframes ver-3 { 0%, 61% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .bg { animation: none !important; } }
     .screen::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,39,64,0.6) 0, rgba(14,39,64,0) 130px), linear-gradient(90deg, rgba(14,39,64,0.82) 0%, rgba(14,39,64,0.64) 45%, rgba(14,39,64,0.12) 100%); }
 
     header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 1rem; }
@@ -293,6 +300,8 @@
     footer a:hover { color: #fff; }
 
     @media (max-width: 900px) {
+      .bg-2 { background-position: 28% center; }
+      .bg-3 { background-position: 20% center; }
       .screen::before { background: linear-gradient(180deg, rgba(14,39,64,0.78) 0%, rgba(14,39,64,0.55) 100%); }
       .center { padding: 0.75rem 0 1.5rem; }
       .cols { grid-template-columns: minmax(0, 520px); grid-template-rows: none; justify-content: center; gap: 1.3rem; }
@@ -325,7 +334,9 @@
     </div>
   </header>
 
-  <img class="bg" src="/hero-sur-de-chile.webp" alt="" width="1680" height="1120" fetchpriority="high">
+  <img class="bg" src="/hero-santiago.webp" alt="" width="1680" height="1116" fetchpriority="high">
+  <div class="bg bg-2" aria-hidden="true"></div>
+  <div class="bg bg-3" aria-hidden="true"></div>
 
   <main class="center">
     <div class="wrap cols">
